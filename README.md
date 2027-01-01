@@ -6,13 +6,17 @@ place: date, location, camera, author.
 - Drop files or folders into the window and see what they reveal. The list marks files that hold a
   place, an author, a serial number or an AI label, and can show only those. Each file has a small
   picture.
+- See the city near which a file was shot, and the small pictures stored inside it, which may still show
+  what was cut off or covered later.
 - Remove everything, remove only some of it (location, date, camera, author, other), or remove
   everything and fill in your own values.
 - Change only some values and keep the rest, or shift all dates if the clock of the camera was wrong.
 - Pick the date and time in a calendar. The form starts with the current moment; clear the field to
   write no date. Each next file gets a later date (by 1 second, or as you choose), so that the order
   is kept.
-- Pick a place on a map, search for it by name, or let a GPX track give every file its own place.
+- Pick a place on a map, search for it by name, or let a track of a GPS device give every file its own
+  place.
+- Save the route that an action camera or drone wrote into a video as a GPX track.
 - Take the values of another photo or video into the form.
 - Start from a camera template (iPhone 11 and later, Samsung Galaxy, Google Pixel, Canon, Sony) or
   save your own.
@@ -22,7 +26,8 @@ place: date, location, camera, author.
 - Copies are named as the chosen camera would do it (`IMG_0001.HEIC`, `DSC00001.JPG`,
   `20240501_183000.jpg`), or as you like.
 - Every copy is read again after cleaning. If something could not be removed, the program says what.
-  The details show the metadata of the original and of the copy.
+  The details show the metadata of the original and of the copy, and whether the picture and the sound
+  are still the same.
 - Paste files or a picture, such as a screenshot, with Ctrl+V. Copy the finished files with Ctrl+C and
   paste them into a messenger or a folder.
 - Select several files with Ctrl, Shift or Ctrl+A to process only them, or to take them off the list
@@ -47,11 +52,18 @@ place: date, location, camera, author.
 - **Changing only what is filled in** also removes what would contradict the new values: old dates
   with a new date, the old place with its city name, and copies of the same field. A video track that
   holds the old place or date is erased.
-- **GPX tracks** are matched by the date each file had before processing. If a file does not say its
-  time zone, the one in the form is used. A file without a date, or with no track point within
-  30 minutes, is not processed and gets a red `X`.
+- **Tracks** can be GPX, KML, TCX, NMEA, IGC, CSV or the Google location history (JSON). They are matched
+  by the date each file had before processing. If a file does not say its time zone, the one in the form
+  is used. A file without a date, or with no track point within 30 minutes, is not processed and gets a
+  red `X`.
 - **GIF** cannot hold EXIF, so new values are written as XMP, which fewer programs read.
 - **GoPro settings**, which include serial numbers, are erased as one block in the same way.
+- **Routes of videos** can be saved if the video holds more than one place. Points without a time are left
+  out, unless none has a time.
+- **The city** is the nearest one in a list that comes with ExifTool, so it is found without the internet.
+  Its name is in English.
+- **The same picture** means that the picture and sound data of the copy are equal to those of the
+  original. If they differ, the file is marked with an orange `!`. GIF and ORF cannot be checked.
 - **What could not be removed** is listed, and the file is marked with an orange `!`. This happens
   with fragmented MP4 files.
 - **iPhone HEIC photos** also describe their depth map and portrait masks and store photo styles. That is
@@ -78,10 +90,11 @@ place: date, location, camera, author.
 - **Clipboard**: Ctrl+C takes only finished copies, never originals. A pasted picture that is not a file
   is kept in the temporary folder as `clipboard-1.png` and deleted when the program closes. Programs
   usually put only the picture itself there, without metadata; to clean a file, copy the file itself.
-- **Small pictures** are made by Windows and are not added to its thumbnail cache. HEIC and raw files
-  need the codecs that Explorer uses too.
+- **Small pictures** are made by Windows and are not added to its thumbnail cache. HEIC needs the codec
+  that Explorer uses too. Raw files without a codec are shown by the picture that the camera stored inside.
 - **The map** loads from OpenStreetMap, and place search uses Nominatim. They see which area you
-  look at and what you search for. The map goes online only when you open it.
+  look at and what you search for. The map goes online only when you open it. If the search cannot be
+  reached, cities are found in the built-in list by their English names.
 - **Updates**: at each start the program asks GitHub for the number of the latest version, and
   downloads it only if you press "Update". You can turn this off under the version number at the top.
   Apart from that and the map, nothing goes online. Your files never leave the computer.

@@ -4,7 +4,8 @@ A Windows program that removes metadata from photos and videos, and can write ne
 place: date, location, camera, author.
 
 - Drop files or folders into the window and see what they reveal. The list marks files that hold a
-  place, an author or a serial number, and can show only those. Each file has a small picture.
+  place, an author, a serial number or an AI label, and can show only those. Each file has a small
+  picture.
 - Remove everything, remove only some of it (location, date, camera, author, other), or remove
   everything and fill in your own values.
 - Change only some values and keep the rest, or shift all dates if the clock of the camera was wrong.
@@ -22,6 +23,8 @@ place: date, location, camera, author.
   `20240501_183000.jpg`), or as you like.
 - Every copy is read again after cleaning. If something could not be removed, the program says what.
   The details show the metadata of the original and of the copy.
+- Paste files or a picture, such as a screenshot, with Ctrl+V. Copy the finished files with Ctrl+C and
+  paste them into a messenger or a folder.
 - Select several files with Ctrl, Shift or Ctrl+A to process only them, or to take them off the list
   with Delete.
 - The interface is in English or Russian. It starts in the language of Windows.
@@ -37,7 +40,7 @@ place: date, location, camera, author.
 ## Good to know
 
 - **Raw files** keep their camera settings, because they are needed to develop the picture. Only
-  location, dates, author and serial numbers are removed.
+  location, dates, author, serial numbers and Content Credentials are removed.
 - **Data tracks in videos** are erased. Action cameras and drones may store GPS there, and phones and
   cameras store sensor data or time codes. Subtitle and chapter tracks count as data too. When only
   some categories are removed, a track that holds one of them is erased as a whole.
@@ -54,6 +57,12 @@ place: date, location, camera, author.
 - **iPhone HEIC photos** also describe their depth map and portrait masks and store photo styles. That is
   erased with everything, or with "Other", so the blur, light and style can no longer be adjusted. The
   brightness of the HDR layer stays, because it is needed to show the picture.
+- **AI labels** are the notes that a picture was made or changed by AI: the IPTC source type, Content
+  Credentials (C2PA) and the prompts of Stable Diffusion, ComfyUI and InvokeAI. They are removed with
+  everything, or with "Other". Invisible watermarks in the picture itself, such as SynthID, are
+  neither found nor removed.
+- **Content Credentials** can only be removed as a whole, so they also go if only the author is removed
+  and they name one. Cameras write them too, so they count as an AI label only if they mention AI.
 - **HDR and motion photos**: removing everything from a JPEG also removes what is stored behind the
   picture, such as the HDR layer or the short video of some phones.
 - **Raw files of another brand**: a Sony raw file cannot be given the make Canon, because its camera
@@ -66,6 +75,9 @@ place: date, location, camera, author.
   subfolders, whose names may also contain a date.
 - **Files that differ only in the extension**, such as a raw file with its JPEG or the photo and the
   video of a Live Photo, get the same number and date.
+- **Clipboard**: Ctrl+C takes only finished copies, never originals. A pasted picture that is not a file
+  is kept in the temporary folder as `clipboard-1.png` and deleted when the program closes. Programs
+  usually put only the picture itself there, without metadata; to clean a file, copy the file itself.
 - **Small pictures** are made by Windows and are not added to its thumbnail cache. HEIC and raw files
   need the codecs that Explorer uses too.
 - **The map** loads from OpenStreetMap, and place search uses Nominatim. They see which area you
